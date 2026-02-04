@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  @apply text-white min-h-screen;
+  background: linear-gradient(
+    -45deg, 
+    #0f172a, 
+    #1e1b4b, 
+    #312e81, 
+    #0f172a
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Glassmorphism Utilities */
+@layer components {
+  .glass-panel {
+    @apply bg-white/10 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  .glass-button {
+    @apply bg-white/10 hover:bg-white/20 transition-all duration-300 border border-white/10 backdrop-blur-sm active:scale-95;
+  }
+  .glass-input {
+    @apply bg-black/20 border border-white/10 focus:border-blue-400/50 focus:bg-black/30 text-white placeholder-gray-400 transition-all duration-300;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2); 
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3); 
+}
